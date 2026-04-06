@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Icon Phát Âm Thanh</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .icon-container {
+            font-size: 80px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            /* Tạo hiệu ứng mượt mà */
+            user-select: none;
+        }
+
+        /* Hiệu ứng khi nhấn chuột xuống */
+        .icon-container:active {
+            transform: scale(0.8) rotate(10deg);
+            color: #ff4757;
+        }
+
+        .instruction {
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="icon-container" id="myIcon">🔔</div>
+    <p class="instruction">Nhấn vào cái chuông để nghe âm thanh!</p>
+
+    <script>
+        // 1. Lấy cái icon ra
+        const bellIcon = document.getElementById('myIcon');
+
+        // 2. Chuẩn bị "cái máy phát" và nạp đĩa nhạc vào
+        // Đây là link âm thanh tiếng chuông mẫu
+        const bellSound = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+
+        // 3. Trộn hành động: Vừa phát nhạc vừa đổi icon
+        bellIcon.addEventListener('click', function () {
+            // Phát âm thanh
+            bellSound.play();
+
+            // Đổi icon tạm thời cho sinh động
+            bellIcon.innerText = '🔔';
+
+            // Sau 200ms thì đổi màu hoặc hiệu ứng (nếu muốn)
+            console.log("Đang kêu reng reng...");
+        });
+    </script>
+
+</body>
+
+</html>
